@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imagine AI - Studio de Création</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="main-layout">
+        
+        <aside class="control-panel">
+            <header>
+                <h1>✨ Imagine AI</h1>
+                <p>Studio de génération par Flux</p>
+            </header>
+
+            <div class="input-group">
+                <label for="userDescription">Votre idée</label>
+                <textarea id="userDescription" placeholder="Un astronaute qui pêche sur la lune, style cyberpunk..."></textarea>
+            </div>
+
+            <div class="options-group">
+                <div class="toggle-container">
+                    <label class="switch">
+                        <input type="checkbox" id="aiToggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                    <span class="toggle-label">Améliorer le prompt avec l'IA ?</span>
+                </div>
+                <p class="info-text">Si activé, l'IA réécrira votre idée pour un résultat photoréaliste.</p>
+            </div>
+
+            <button id="btnGenerate" class="btn-primary">
+                <span class="btn-text">Générer l'œuvre</span>
+                <span class="loader-spinner hidden"></span>
+            </button>
+
+            <div id="finalPromptBox" class="prompt-feedback hidden">
+                <small>Prompt utilisé :</small>
+                <p id="finalPromptText"></p>
+            </div>
+        </aside>
+
+        <main class="gallery-area">
+            
+            <section class="main-display">
+                <div id="imageContainer" class="image-wrapper empty">
+                    <div class="placeholder-content">
+                        <span class="icon">🎨</span>
+                        <p>Votre création apparaîtra ici</p>
+                    </div>
+                    <img id="generatedImage" class="hidden" alt="Résultat généré">
+                </div>
+                <div id="statusText" class="status-bar">Prêt à créer</div>
+            </section>
+
+            <section class="history-strip">
+                <h3>Historique de la session</h3>
+                <div id="historyGrid" class="history-grid">
+                    </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
